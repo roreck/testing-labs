@@ -1,0 +1,25 @@
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using espreso_test_plan.jmx
+Starting standalone test @ 2026 Dec 14 18:45:58 EET (1797266758051)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +      1 in 00:00:05 =    0,2/s Avg:  2794 Min:  2794 Max:  2794 Err:     0 (0,00%) Active: 1 Started: 1 Finished: 0
+summary +     14 in 00:00:27 =    0,5/s Avg:   245 Min:   111 Max:   515 Err:     0 (0,00%) Active: 1 Started: 1 Finished: 0
+summary =     15 in 00:00:32 =    0,5/s Avg:   415 Min:   111 Max:  2794 Err:     0 (0,00%)
+summary +    120 in 00:00:30 =    4,1/s Avg:   245 Min:    95 Max:   734 Err:     0 (0,00%) Active: 20 Started: 21 Finished: 1
+summary =    135 in 00:01:02 =    2,2/s Avg:   264 Min:    95 Max:  2794 Err:     0 (0,00%)
+summary +    346 in 00:00:30 =   11,5/s Avg:   215 Min:    66 Max:   970 Err:     0 (0,00%) Active: 20 Started: 21 Finished: 1
+summary =    481 in 00:01:32 =    5,2/s Avg:   229 Min:    66 Max:  2794 Err:     0 (0,00%)
+summary +    233 in 00:00:30 =    7,7/s Avg:   267 Min:    81 Max:  2090 Err:     0 (0,00%) Active: 8 Started: 29 Finished: 21
+summary =    714 in 00:02:02 =    5,8/s Avg:   241 Min:    66 Max:  2794 Err:     0 (0,00%)
+summary +    546 in 00:00:30 =   18,4/s Avg:   276 Min:    64 Max:  3450 Err:   200 (36,63%) Active: 50 Started: 71 Finished: 21
+summary =   1260 in 00:02:32 =    8,3/s Avg:   256 Min:    64 Max:  3450 Err:   200 (15,87%)
+summary +    459 in 00:00:31 =   14,9/s Avg:   402 Min:    52 Max: 10326 Err:   143 (31,15%) Active: 2 Started: 71 Finished: 69
+summary =   1719 in 00:03:02 =    9,4/s Avg:   295 Min:    52 Max: 10326 Err:   343 (19,95%)
+summary +      3 in 00:00:06 =    0,5/s Avg:  2558 Min:   134 Max:  7388 Err:     1 (33,33%) Active: 0 Started: 71 Finished: 71
+summary =   1722 in 00:03:08 =    9,1/s Avg:   299 Min:    52 Max: 10326 Err:   344 (19,98%)
+Tidying up ...    @ 2026 Dec 14 18:49:06 EET (1797266946664)
+... end of run

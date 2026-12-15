@@ -1,0 +1,269 @@
+Test run for C:\Users\vlad\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\Lab3\Lab3.ApiTests\bin\Debug\net8.0\Lab3.ApiTests.dll (.NETCoreApp,Version=v8.0)
+VSTest version 17.11.0 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.6.0.0: Test execution started
+Running all tests in C:\Users\vlad\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\Lab3\Lab3.ApiTests\bin\Debug\net8.0\Lab3.ApiTests.dll
+   NUnit3TestExecutor discovered 25 of 25 NUnit test cases using Current Discovery mode, Non-Explicit run
+When I create a post with title "BDD lab" body "SpecFlow + RestSharp" for user 1
+-> done: JsonPlaceholderSteps.WhenCreate("BDD lab", "SpecFlow + RestSharp", 1) (0,4s)
+Then the posts response status code should be 201
+-> done: JsonPlaceholderSteps.ThenStatus(201) (0,0s)
+And the created post should have id 101 and title "BDD lab"
+-> done: JsonPlaceholderSteps.ThenCreated(101, "BDD lab") (0,0s)
+
+When I delete post 1
+-> done: JsonPlaceholderSteps.WhenDelete(1) (0,4s)
+Then the posts response status code should be 200
+-> done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)
+
+  Passed CreateAPost [480 ms]
+When I request posts of user 3
+-> done: JsonPlaceholderSteps.WhenPostsOfUser(3) (0,2s)
+Then the posts response status code should be 200
+-> done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)
+And every post in the list should belong to user 3
+-> done: JsonPlaceholderSteps.ThenAllOfUser(3) (0,0s)
+
+When I request all posts
+-> done: JsonPlaceholderSteps.WhenAllPosts() (0,3s)
+Then the posts response status code should be 200
+-> done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)
+And the post list should contain 100 items
+-> done: JsonPlaceholderSteps.ThenCount(100) (0,0s)
+
+When I request the post with id 1
+-> done: JsonPlaceholderSteps.WhenPost(1) (0,1s)
+Then the posts response status code should be 200
+-> done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)
+And the post should have id 1 and user id 1
+-> done: JsonPlaceholderSteps.ThenPostIds(1, 1) (0,0s)
+
+When I request the post with id 15
+-> done: JsonPlaceholderSteps.WhenPost(15) (0,3s)
+Then the posts response status code should be 200
+-> done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)
+And the post should have id 15 and user id 2
+-> done: JsonPlaceholderSteps.ThenPostIds(15, 2) (0,0s)
+
+When I request the post with id 100
+-> done: JsonPlaceholderSteps.WhenPost(100) (0,2s)
+Then the posts response status code should be 200
+-> done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)
+And the post should have id 100 and user id 10
+-> done: JsonPlaceholderSteps.ThenPostIds(100, 10) (0,0s)
+
+When I request the user with id 1
+-> done: JsonPlaceholderSteps.WhenUser(1) (0,2s)
+Then the posts response status code should be 200
+-> done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)
+And the user username should be "Bret"
+-> done: JsonPlaceholderSteps.ThenUsername("Bret") (0,0s)
+
+When I request comments of post 1
+-> done: JsonPlaceholderSteps.WhenComments(1) (0,2s)
+Then the posts response status code should be 200
+-> done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)
+And every comment should belong to post 1 and have a valid email
+-> done: JsonPlaceholderSteps.ThenComments(1) (0,0s)
+
+When I request the post with id 9999
+-> done: JsonPlaceholderSteps.WhenPost(9999) (0,1s)
+Then the posts response status code should be 404
+-> done: JsonPlaceholderSteps.ThenStatus(404) (0,0s)
+
+  Passed DeleteAPost [363 ms]
+  Passed FilterPostsByUser [227 ms]
+  Passed GetAllPosts [284 ms]
+  Passed GetASinglePostById("1","1",null) [136 ms]
+  Passed GetASinglePostById("15","2",null) [273 ms]
+  Passed GetASinglePostById("100","10",null) [197 ms]
+  Passed GetAUser [209 ms]
+  Passed GetCommentsOfAPost [161 ms]
+When I patch post 1 title to "Patched"
+-> done: JsonPlaceholderSteps.WhenPatch(1, "Patched") (0,2s)
+Then the posts response status code should be 200
+-> done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)
+And the post title should be "Patched"
+-> done: JsonPlaceholderSteps.ThenTitle("Patched") (0,0s)
+
+When I replace post 1 with title "Updated" body "New body"
+-> done: JsonPlaceholderSteps.WhenPut(1, "Updated", "New body") (0,3s)
+Then the posts response status code should be 200
+-> done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)
+And the post title should be "Updated"
+-> done: JsonPlaceholderSteps.ThenTitle("Updated") (0,0s)
+
+Given the Restful Booker API is available
+-> done: BookingSteps.GivenApiAvailable() (0,6s)
+When I request a token with username "admin" and password "wrong"
+-> done: BookingSteps.WhenRequestToken("admin", "wrong") (0,1s)
+Then the response status code should be 200
+-> done: BookingSteps.ThenStatus(200) (0,0s)
+And the auth response reason should be "Bad credentials"
+-> done: BookingSteps.ThenReason("Bad credentials") (0,0s)
+
+  Passed Non_ExistingPostReturns404 [91 ms]
+  Passed PatchAPostTitle [251 ms]
+  Passed UpdateAPostWithPUT [306 ms]
+  Passed AuthWithInvalidCredentialsReturnsNoToken [757 ms]
+Given the Restful Booker API is available
+-> done: BookingSteps.GivenApiAvailable() (0,6s)
+When I create a booking with the following data
+  --- table step argument ---
+  | firstname | lastname | totalprice | depositpaid | checkin    | checkout   | additionalneeds |
+  | Vlad      | Brunets  | 150        | true        | 2026-12-20 | 2026-12-25 | Breakfast       |
+-> done: BookingSteps.WhenCreateBooking(<table>) (0,2s)
+Then the response status code should be 200
+-> done: BookingSteps.ThenStatus(200) (0,0s)
+And the response should contain a booking id
+-> done: BookingSteps.ThenHasId() (0,0s)
+And the created booking should match the sent data
+-> done: BookingSteps.ThenMatches() (0,1s)
+
+Given the Restful Booker API is available
+-> done: BookingSteps.GivenApiAvailable() (0,4s)
+When I create a booking with the following data
+  --- table step argument ---
+  | firstname | lastname | totalprice | depositpaid | checkin    | checkout   | additionalneeds |
+  | Olena     | Shevchuk | 999        | false       | 2027-01-10 | 2027-01-15 | Parking         |
+-> done: BookingSteps.WhenCreateBooking(<table>) (0,2s)
+Then the response status code should be 200
+-> done: BookingSteps.ThenStatus(200) (0,0s)
+And the response should contain a booking id
+-> done: BookingSteps.ThenHasId() (0,0s)
+And the created booking should match the sent data
+-> done: BookingSteps.ThenMatches() (0,0s)
+
+  Passed CreateANewBooking("Vlad","Brunets","150","true","2026-12-20","2026-12-25","Breakfast",null) [835 ms]
+  Passed CreateANewBooking("Olena","Shevchuk","999","false","2027-01-10","2027-01-15","Parking",null) [654 ms]
+Given the Restful Booker API is available
+-> done: BookingSteps.GivenApiAvailable() (0,5s)
+When I request a token with username "admin" and password "password123"
+-> done: BookingSteps.WhenRequestToken("admin", "password123") (0,2s)
+Then the response status code should be 200
+-> done: BookingSteps.ThenStatus(200) (0,0s)
+And the response should contain a non-empty token
+-> done: BookingSteps.ThenToken() (0,0s)
+
+  Passed CreateAuthTokenWithValidCredentials [675 ms]
+Given the Restful Booker API is available
+-> done: BookingSteps.GivenApiAvailable() (0,5s)
+Given a booking exists for "To" "Delete"
+-> done: BookingSteps.GivenBookingExists("To", "Delete") (0,2s)
+And I am authenticated as "admin" with password "password123"
+-> done: BookingSteps.GivenAuthenticated("admin", "password123") (0,1s)
+When I delete the booking
+-> done: BookingSteps.WhenDelete() (0,1s)
+Then the response status code should be 201
+-> done: BookingSteps.ThenStatus(201) (0,0s)
+And getting the booking again should return 404
+-> done: BookingSteps.ThenGone() (0,2s)
+
+Given the Restful Booker API is available
+-> done: BookingSteps.GivenApiAvailable() (0,6s)
+Given a booking exists for "Keep" "Me"
+-> done: BookingSteps.GivenBookingExists("Keep", "Me") (0,2s)
+When I delete the booking without a token
+-> done: BookingSteps.WhenDeleteNoToken() (0,2s)
+Then the response status code should be 403
+-> done: BookingSteps.ThenStatus(403) (0,0s)
+
+  Passed DeleteABooking [1 s]
+  Passed DeleteWithoutTokenIsForbidden [1 s]
+Given the Restful Booker API is available
+-> done: BookingSteps.GivenApiAvailable() (0,5s)
+Given a booking exists for "Taras" "Filterov"
+-> done: BookingSteps.GivenBookingExists("Taras", "Filterov") (0,2s)
+When I get booking ids filtered by firstname "Taras" and lastname "Filterov"
+-> done: BookingSteps.WhenFilterIds("Taras", "Filterov") (0,2s)
+Then the response status code should be 200
+-> done: BookingSteps.ThenStatus(200) (0,0s)
+And the id list should contain the created booking id
+-> done: BookingSteps.ThenIdsContain() (0,0s)
+
+  Passed FilterBookingIdsByName [922 ms]
+Given the Restful Booker API is available
+-> done: BookingSteps.GivenApiAvailable() (0,6s)
+Given a booking exists for "Lesya" "Ukrainka"
+-> done: BookingSteps.GivenBookingExists("Lesya", "Ukrainka") (0,2s)
+And I am authenticated as "admin" with password "password123"
+-> done: BookingSteps.GivenAuthenticated("admin", "password123") (0,2s)
+When I update the booking with firstname "Larysa" lastname "Kosach" and totalprice 500
+-> done: BookingSteps.WhenUpdate("Larysa", "Kosach", 500) (0,2s)
+Then the response status code should be 200
+-> done: BookingSteps.ThenStatus(200) (0,0s)
+And the returned booking firstname should be "Larysa"
+-> done: BookingSteps.ThenFirst("Larysa") (0,0s)
+And the returned booking lastname should be "Kosach"
+-> done: BookingSteps.ThenLast("Kosach") (0,0s)
+And the returned booking totalprice should be 500
+-> done: BookingSteps.ThenPrice(500) (0,0s)
+
+Given the Restful Booker API is available
+-> done: BookingSteps.GivenApiAvailable() (0,6s)
+Given a booking exists for "Ivan" "Franko"
+-> done: BookingSteps.GivenBookingExists("Ivan", "Franko") (0,2s)
+When I get the booking by its id
+-> done: BookingSteps.WhenGetById() (0,2s)
+Then the response status code should be 200
+-> done: BookingSteps.ThenStatus(200) (0,0s)
+And the returned booking firstname should be "Ivan"
+-> done: BookingSteps.ThenFirst("Ivan") (0,0s)
+And the returned booking lastname should be "Franko"
+-> done: BookingSteps.ThenLast("Franko") (0,0s)
+
+  Passed FullyUpdateABookingWithPUT [1 s]
+  Passed GetAnExistingBookingById [1 s]
+Given the Restful Booker API is available
+-> done: BookingSteps.GivenApiAvailable() (0,6s)
+When I get the booking with id 999999999
+-> done: BookingSteps.WhenGetBookingWithId(999999999) (0,2s)
+Then the response status code should be 404
+-> done: BookingSteps.ThenStatus(404) (0,0s)
+
+Given the Restful Booker API is available
+-> done: BookingSteps.GivenApiAvailable() (0,5s)
+When I send a ping request
+-> done: BookingSteps.WhenPing() (0,1s)
+Then the response status code should be 201
+-> done: BookingSteps.ThenStatus(201) (0,0s)
+
+  Passed GetANon_ExistingBookingReturns404 [811 ms]
+  Passed HealthCheckReturns201 [621 ms]
+Given the Restful Booker API is available
+-> done: BookingSteps.GivenApiAvailable() (0,6s)
+Given a booking exists for "Mykola" "Lysenko"
+-> done: BookingSteps.GivenBookingExists("Mykola", "Lysenko") (0,2s)
+And I am authenticated as "admin" with password "password123"
+-> done: BookingSteps.GivenAuthenticated("admin", "password123") (0,2s)
+When I partially update the booking firstname to "Nick"
+-> done: BookingSteps.WhenPatch("Nick") (0,2s)
+Then the response status code should be 200
+-> done: BookingSteps.ThenStatus(200) (0,0s)
+And the returned booking firstname should be "Nick"
+-> done: BookingSteps.ThenFirst("Nick") (0,0s)
+And the returned booking lastname should be "Lysenko"
+-> done: BookingSteps.ThenLast("Lysenko") (0,0s)
+
+  Passed PartiallyUpdateABookingWithPATCH [1 s]
+Given the Restful Booker API is available
+-> done: BookingSteps.GivenApiAvailable() (0,5s)
+Given a booking exists for "No" "Token"
+-> done: BookingSteps.GivenBookingExists("No", "Token") (0,2s)
+When I update the booking without a token
+-> done: BookingSteps.WhenUpdateNoToken() (0,1s)
+Then the response status code should be 403
+-> done: BookingSteps.ThenStatus(403) (0,0s)
+
+NUnit Adapter 4.6.0.0: Test execution complete
+  Passed UpdateWithoutTokenIsForbidden [838 ms]
+Results File: C:\Users\vlad\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\Lab3\TestResults\results.trx
+
+Test Run Successful.
+Total tests: 25
+     Passed: 25
+ Total time: 16,4828 Seconds
+
+Workload updates are available. Run `dotnet workload list` for more information.

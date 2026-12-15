@@ -1,0 +1,681 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="a81295a3-eecf-436c-9ea4-9f6eb009600f" name="vlad@DESKTOP-78HE6JN 2026-12-14 18:31:29" runUser="DESKTOP-78HE6JN\vlad" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-14T18:31:29.4752576+02:00" queuing="2026-12-14T18:31:29.4752584+02:00" start="2026-12-14T18:31:26.8478553+02:00" finish="2026-12-14T18:31:43.3653015+02:00" />
+  <TestSettings name="default" id="ab8c0c9d-6272-4aba-8683-438545478015">
+    <Deployment runDeploymentRoot="vlad_DESKTOP-78HE6JN_2026-12-14_18_31_29" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="33720d74-1b51-4ca9-9ba3-3ef0c8b162dd" testId="8ad8134c-3802-3d5a-b710-0a948fa206cb" testName="GetANon_ExistingBookingReturns404" computerName="DESKTOP-78HE6JN" duration="00:00:00.8113410" startTime="2026-12-14T18:31:39.7168805+02:00" endTime="2026-12-14T18:31:40.5282205+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="33720d74-1b51-4ca9-9ba3-3ef0c8b162dd">
+      <Output>
+        <StdOut>Given the Restful Booker API is available&#xD;
+-&gt; done: BookingSteps.GivenApiAvailable() (0,6s)&#xD;
+When I get the booking with id 999999999&#xD;
+-&gt; done: BookingSteps.WhenGetBookingWithId(999999999) (0,2s)&#xD;
+Then the response status code should be 404&#xD;
+-&gt; done: BookingSteps.ThenStatus(404) (0,0s)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="413e3681-c596-4957-b498-b0e21d9552e2" testId="ebe49757-c93e-f322-e46a-2c6feb4a61b9" testName="CreateANewBooking(&quot;Vlad&quot;,&quot;Brunets&quot;,&quot;150&quot;,&quot;true&quot;,&quot;2026-12-20&quot;,&quot;2026-12-25&quot;,&quot;Breakfast&quot;,null)" computerName="DESKTOP-78HE6JN" duration="00:00:00.8357770" startTime="2026-12-14T18:31:32.1862605+02:00" endTime="2026-12-14T18:31:33.0220365+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="413e3681-c596-4957-b498-b0e21d9552e2">
+      <Output>
+        <StdOut>Given the Restful Booker API is available&#xD;
+-&gt; done: BookingSteps.GivenApiAvailable() (0,6s)&#xD;
+When I create a booking with the following data&#xD;
+  --- table step argument ---&#xD;
+  | firstname | lastname | totalprice | depositpaid | checkin    | checkout   | additionalneeds |&#xD;
+  | Vlad      | Brunets  | 150        | true        | 2026-12-20 | 2026-12-25 | Breakfast       |&#xD;
+-&gt; done: BookingSteps.WhenCreateBooking(&lt;table&gt;) (0,2s)&#xD;
+Then the response status code should be 200&#xD;
+-&gt; done: BookingSteps.ThenStatus(200) (0,0s)&#xD;
+And the response should contain a booking id&#xD;
+-&gt; done: BookingSteps.ThenHasId() (0,0s)&#xD;
+And the created booking should match the sent data&#xD;
+-&gt; done: BookingSteps.ThenMatches() (0,1s)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="e7b5247b-0e3a-43fe-a163-f6bcbee24f5e" testId="8ce0fa4b-993d-bff1-6522-16469b14ef16" testName="GetAllPosts" computerName="DESKTOP-78HE6JN" duration="00:00:00.2846460" startTime="2026-12-14T18:31:29.5073703+02:00" endTime="2026-12-14T18:31:29.7920151+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e7b5247b-0e3a-43fe-a163-f6bcbee24f5e">
+      <Output>
+        <StdOut>When I request all posts&#xD;
+-&gt; done: JsonPlaceholderSteps.WhenAllPosts() (0,3s)&#xD;
+Then the posts response status code should be 200&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)&#xD;
+And the post list should contain 100 items&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenCount(100) (0,0s)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="6e8773f6-2c75-48c2-a0ac-4f17cb0133f7" testId="b8601f24-6a83-c4c4-84c2-5659a63b75da" testName="GetAnExistingBookingById" computerName="DESKTOP-78HE6JN" duration="00:00:01.0201730" startTime="2026-12-14T18:31:38.6966111+02:00" endTime="2026-12-14T18:31:39.7167835+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6e8773f6-2c75-48c2-a0ac-4f17cb0133f7">
+      <Output>
+        <StdOut>Given the Restful Booker API is available&#xD;
+-&gt; done: BookingSteps.GivenApiAvailable() (0,6s)&#xD;
+Given a booking exists for "Ivan" "Franko"&#xD;
+-&gt; done: BookingSteps.GivenBookingExists("Ivan", "Franko") (0,2s)&#xD;
+When I get the booking by its id&#xD;
+-&gt; done: BookingSteps.WhenGetById() (0,2s)&#xD;
+Then the response status code should be 200&#xD;
+-&gt; done: BookingSteps.ThenStatus(200) (0,0s)&#xD;
+And the returned booking firstname should be "Ivan"&#xD;
+-&gt; done: BookingSteps.ThenFirst("Ivan") (0,0s)&#xD;
+And the returned booking lastname should be "Franko"&#xD;
+-&gt; done: BookingSteps.ThenLast("Franko") (0,0s)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ce1ac43e-8368-40ab-a52f-2ee3a0a2a322" testId="08e145b7-f37a-67f0-bf4d-673624ed5e24" testName="GetASinglePostById(&quot;1&quot;,&quot;1&quot;,null)" computerName="DESKTOP-78HE6JN" duration="00:00:00.1366390" startTime="2026-12-14T18:31:29.7922193+02:00" endTime="2026-12-14T18:31:29.9288563+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ce1ac43e-8368-40ab-a52f-2ee3a0a2a322">
+      <Output>
+        <StdOut>When I request the post with id 1&#xD;
+-&gt; done: JsonPlaceholderSteps.WhenPost(1) (0,1s)&#xD;
+Then the posts response status code should be 200&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)&#xD;
+And the post should have id 1 and user id 1&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenPostIds(1, 1) (0,0s)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="8db5ffdc-1e3a-4f46-972f-252103f32c73" testId="88267a78-27d8-1b14-cbeb-813dfd4e3b6e" testName="GetCommentsOfAPost" computerName="DESKTOP-78HE6JN" duration="00:00:00.1616540" startTime="2026-12-14T18:31:30.6126910+02:00" endTime="2026-12-14T18:31:30.7743434+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8db5ffdc-1e3a-4f46-972f-252103f32c73">
+      <Output>
+        <StdOut>When I request comments of post 1&#xD;
+-&gt; done: JsonPlaceholderSteps.WhenComments(1) (0,2s)&#xD;
+Then the posts response status code should be 200&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)&#xD;
+And every comment should belong to post 1 and have a valid email&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenComments(1) (0,0s)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="e5cc38d9-cae4-43ff-924c-979696994181" testId="fb4b63f6-fc4d-1910-532b-0248f143733b" testName="HealthCheckReturns201" computerName="DESKTOP-78HE6JN" duration="00:00:00.6217580" startTime="2026-12-14T18:31:40.5283086+02:00" endTime="2026-12-14T18:31:41.1500658+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e5cc38d9-cae4-43ff-924c-979696994181">
+      <Output>
+        <StdOut>Given the Restful Booker API is available&#xD;
+-&gt; done: BookingSteps.GivenApiAvailable() (0,5s)&#xD;
+When I send a ping request&#xD;
+-&gt; done: BookingSteps.WhenPing() (0,1s)&#xD;
+Then the response status code should be 201&#xD;
+-&gt; done: BookingSteps.ThenStatus(201) (0,0s)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="68417e88-5154-457e-8738-232ef9ebc54d" testId="1d01a03b-0558-7cf7-be04-ea621a35ccca" testName="CreateAPost" computerName="DESKTOP-78HE6JN" duration="00:00:00.4807500" startTime="2026-12-14T18:31:28.4329047+02:00" endTime="2026-12-14T18:31:28.9135550+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="68417e88-5154-457e-8738-232ef9ebc54d">
+      <Output>
+        <StdOut>When I create a post with title "BDD lab" body "SpecFlow + RestSharp" for user 1&#xD;
+-&gt; done: JsonPlaceholderSteps.WhenCreate("BDD lab", "SpecFlow + RestSharp", 1) (0,4s)&#xD;
+Then the posts response status code should be 201&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenStatus(201) (0,0s)&#xD;
+And the created post should have id 101 and title "BDD lab"&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenCreated(101, "BDD lab") (0,0s)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="71c63bca-5d0d-4829-962f-8a0e462a0ad2" testId="a5efd808-68a3-89cd-c755-4be16ea4762c" testName="GetASinglePostById(&quot;100&quot;,&quot;10&quot;,null)" computerName="DESKTOP-78HE6JN" duration="00:00:00.1970000" startTime="2026-12-14T18:31:30.2030053+02:00" endTime="2026-12-14T18:31:30.4000054+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="71c63bca-5d0d-4829-962f-8a0e462a0ad2">
+      <Output>
+        <StdOut>When I request the post with id 100&#xD;
+-&gt; done: JsonPlaceholderSteps.WhenPost(100) (0,2s)&#xD;
+Then the posts response status code should be 200&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)&#xD;
+And the post should have id 100 and user id 10&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenPostIds(100, 10) (0,0s)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ef0c8af2-ea88-460c-b75e-9ecf1dfc351e" testId="92c610a5-627b-47fb-61a8-cef896e7f047" testName="PartiallyUpdateABookingWithPATCH" computerName="DESKTOP-78HE6JN" duration="00:00:01.2284290" startTime="2026-12-14T18:31:41.1501439+02:00" endTime="2026-12-14T18:31:42.3785726+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ef0c8af2-ea88-460c-b75e-9ecf1dfc351e">
+      <Output>
+        <StdOut>Given the Restful Booker API is available&#xD;
+-&gt; done: BookingSteps.GivenApiAvailable() (0,6s)&#xD;
+Given a booking exists for "Mykola" "Lysenko"&#xD;
+-&gt; done: BookingSteps.GivenBookingExists("Mykola", "Lysenko") (0,2s)&#xD;
+And I am authenticated as "admin" with password "password123"&#xD;
+-&gt; done: BookingSteps.GivenAuthenticated("admin", "password123") (0,2s)&#xD;
+When I partially update the booking firstname to "Nick"&#xD;
+-&gt; done: BookingSteps.WhenPatch("Nick") (0,2s)&#xD;
+Then the response status code should be 200&#xD;
+-&gt; done: BookingSteps.ThenStatus(200) (0,0s)&#xD;
+And the returned booking firstname should be "Nick"&#xD;
+-&gt; done: BookingSteps.ThenFirst("Nick") (0,0s)&#xD;
+And the returned booking lastname should be "Lysenko"&#xD;
+-&gt; done: BookingSteps.ThenLast("Lysenko") (0,0s)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="540b491f-dbc5-4a2b-9b12-e6c16cd93821" testId="7bca2154-a686-c140-1fe1-75f7d55a30ac" testName="GetAUser" computerName="DESKTOP-78HE6JN" duration="00:00:00.2095420" startTime="2026-12-14T18:31:30.4030721+02:00" endTime="2026-12-14T18:31:30.6126132+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="540b491f-dbc5-4a2b-9b12-e6c16cd93821">
+      <Output>
+        <StdOut>When I request the user with id 1&#xD;
+-&gt; done: JsonPlaceholderSteps.WhenUser(1) (0,2s)&#xD;
+Then the posts response status code should be 200&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)&#xD;
+And the user username should be "Bret"&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenUsername("Bret") (0,0s)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="acb628ee-6e05-4058-9abf-1e07cce178e1" testId="31306bfd-5213-c8a7-64bd-7bf3cac689ff" testName="DeleteABooking" computerName="DESKTOP-78HE6JN" duration="00:00:01.1699020" startTime="2026-12-14T18:31:34.3524822+02:00" endTime="2026-12-14T18:31:35.5223831+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="acb628ee-6e05-4058-9abf-1e07cce178e1">
+      <Output>
+        <StdOut>Given the Restful Booker API is available&#xD;
+-&gt; done: BookingSteps.GivenApiAvailable() (0,5s)&#xD;
+Given a booking exists for "To" "Delete"&#xD;
+-&gt; done: BookingSteps.GivenBookingExists("To", "Delete") (0,2s)&#xD;
+And I am authenticated as "admin" with password "password123"&#xD;
+-&gt; done: BookingSteps.GivenAuthenticated("admin", "password123") (0,1s)&#xD;
+When I delete the booking&#xD;
+-&gt; done: BookingSteps.WhenDelete() (0,1s)&#xD;
+Then the response status code should be 201&#xD;
+-&gt; done: BookingSteps.ThenStatus(201) (0,0s)&#xD;
+And getting the booking again should return 404&#xD;
+-&gt; done: BookingSteps.ThenGone() (0,2s)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="bb5308a2-c041-4a42-905a-aee400018f8a" testId="45999179-e3d3-9519-3fc8-f59af7211303" testName="Non_ExistingPostReturns404" computerName="DESKTOP-78HE6JN" duration="00:00:00.0912120" startTime="2026-12-14T18:31:30.7744445+02:00" endTime="2026-12-14T18:31:30.8656564+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bb5308a2-c041-4a42-905a-aee400018f8a">
+      <Output>
+        <StdOut>When I request the post with id 9999&#xD;
+-&gt; done: JsonPlaceholderSteps.WhenPost(9999) (0,1s)&#xD;
+Then the posts response status code should be 404&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenStatus(404) (0,0s)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="afb1c545-847c-4486-a31e-8073e6014470" testId="d47f33f6-d07b-2990-3a37-1fc367553278" testName="AuthWithInvalidCredentialsReturnsNoToken" computerName="DESKTOP-78HE6JN" duration="00:00:00.7578930" startTime="2026-12-14T18:31:31.4281576+02:00" endTime="2026-12-14T18:31:32.1860498+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="afb1c545-847c-4486-a31e-8073e6014470">
+      <Output>
+        <StdOut>Given the Restful Booker API is available&#xD;
+-&gt; done: BookingSteps.GivenApiAvailable() (0,6s)&#xD;
+When I request a token with username "admin" and password "wrong"&#xD;
+-&gt; done: BookingSteps.WhenRequestToken("admin", "wrong") (0,1s)&#xD;
+Then the response status code should be 200&#xD;
+-&gt; done: BookingSteps.ThenStatus(200) (0,0s)&#xD;
+And the auth response reason should be "Bad credentials"&#xD;
+-&gt; done: BookingSteps.ThenReason("Bad credentials") (0,0s)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="bc7ec905-09c0-40bc-b0cd-6110acdf0e81" testId="bc0d3897-01dc-b9a0-c18d-12575f559182" testName="UpdateAPostWithPUT" computerName="DESKTOP-78HE6JN" duration="00:00:00.3062599" startTime="2026-12-14T18:31:31.1176549+02:00" endTime="2026-12-14T18:31:31.4239131+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bc7ec905-09c0-40bc-b0cd-6110acdf0e81">
+      <Output>
+        <StdOut>When I replace post 1 with title "Updated" body "New body"&#xD;
+-&gt; done: JsonPlaceholderSteps.WhenPut(1, "Updated", "New body") (0,3s)&#xD;
+Then the posts response status code should be 200&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)&#xD;
+And the post title should be "Updated"&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenTitle("Updated") (0,0s)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="359d0699-0754-4857-8dd3-1f1ab5e23657" testId="81491bef-7bd1-34a2-a927-53f39681016a" testName="PatchAPostTitle" computerName="DESKTOP-78HE6JN" duration="00:00:00.2519159" startTime="2026-12-14T18:31:30.8656980+02:00" endTime="2026-12-14T18:31:31.1176133+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="359d0699-0754-4857-8dd3-1f1ab5e23657">
+      <Output>
+        <StdOut>When I patch post 1 title to "Patched"&#xD;
+-&gt; done: JsonPlaceholderSteps.WhenPatch(1, "Patched") (0,2s)&#xD;
+Then the posts response status code should be 200&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)&#xD;
+And the post title should be "Patched"&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenTitle("Patched") (0,0s)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="8f4eeef5-b29a-4289-93f7-fa4a1cc14026" testId="fb2fdf76-129a-f0cc-d7ad-03c8cabe56e8" testName="FilterBookingIdsByName" computerName="DESKTOP-78HE6JN" duration="00:00:00.9221480" startTime="2026-12-14T18:31:36.5418972+02:00" endTime="2026-12-14T18:31:37.4640448+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8f4eeef5-b29a-4289-93f7-fa4a1cc14026">
+      <Output>
+        <StdOut>Given the Restful Booker API is available&#xD;
+-&gt; done: BookingSteps.GivenApiAvailable() (0,5s)&#xD;
+Given a booking exists for "Taras" "Filterov"&#xD;
+-&gt; done: BookingSteps.GivenBookingExists("Taras", "Filterov") (0,2s)&#xD;
+When I get booking ids filtered by firstname "Taras" and lastname "Filterov"&#xD;
+-&gt; done: BookingSteps.WhenFilterIds("Taras", "Filterov") (0,2s)&#xD;
+Then the response status code should be 200&#xD;
+-&gt; done: BookingSteps.ThenStatus(200) (0,0s)&#xD;
+And the id list should contain the created booking id&#xD;
+-&gt; done: BookingSteps.ThenIdsContain() (0,0s)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="9d7f8a19-ea33-4bd3-8f85-18e08a3d6d11" testId="833bd032-ba46-0d8f-d38f-5484d6ef8bda" testName="UpdateWithoutTokenIsForbidden" computerName="DESKTOP-78HE6JN" duration="00:00:00.8385629" startTime="2026-12-14T18:31:42.3786421+02:00" endTime="2026-12-14T18:31:43.2172047+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9d7f8a19-ea33-4bd3-8f85-18e08a3d6d11">
+      <Output>
+        <StdOut>Given the Restful Booker API is available&#xD;
+-&gt; done: BookingSteps.GivenApiAvailable() (0,5s)&#xD;
+Given a booking exists for "No" "Token"&#xD;
+-&gt; done: BookingSteps.GivenBookingExists("No", "Token") (0,2s)&#xD;
+When I update the booking without a token&#xD;
+-&gt; done: BookingSteps.WhenUpdateNoToken() (0,1s)&#xD;
+Then the response status code should be 403&#xD;
+-&gt; done: BookingSteps.ThenStatus(403) (0,0s)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="4ebcc538-9d42-4068-a5b4-57e7b0c85d0a" testId="fd1c83e3-c99f-cfc9-d778-6a5a8f6ab3ec" testName="DeleteAPost" computerName="DESKTOP-78HE6JN" duration="00:00:00.3631950" startTime="2026-12-14T18:31:28.9161036+02:00" endTime="2026-12-14T18:31:29.2792982+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4ebcc538-9d42-4068-a5b4-57e7b0c85d0a">
+      <Output>
+        <StdOut>When I delete post 1&#xD;
+-&gt; done: JsonPlaceholderSteps.WhenDelete(1) (0,4s)&#xD;
+Then the posts response status code should be 200&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="549094ab-0c0a-45e3-8a52-b9cc4cd792a0" testId="c0bd4db2-c7d2-2e04-8fd3-fa4101f5a06b" testName="GetASinglePostById(&quot;15&quot;,&quot;2&quot;,null)" computerName="DESKTOP-78HE6JN" duration="00:00:00.2739290" startTime="2026-12-14T18:31:29.9289652+02:00" endTime="2026-12-14T18:31:30.2028943+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="549094ab-0c0a-45e3-8a52-b9cc4cd792a0">
+      <Output>
+        <StdOut>When I request the post with id 15&#xD;
+-&gt; done: JsonPlaceholderSteps.WhenPost(15) (0,3s)&#xD;
+Then the posts response status code should be 200&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)&#xD;
+And the post should have id 15 and user id 2&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenPostIds(15, 2) (0,0s)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c9a2eaaf-3c03-4a56-a5f9-a0100d84a2e9" testId="5b3da376-6531-9230-6200-79e5a4f22fb0" testName="FullyUpdateABookingWithPUT" computerName="DESKTOP-78HE6JN" duration="00:00:01.2324120" startTime="2026-12-14T18:31:37.4641236+02:00" endTime="2026-12-14T18:31:38.6965346+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c9a2eaaf-3c03-4a56-a5f9-a0100d84a2e9">
+      <Output>
+        <StdOut>Given the Restful Booker API is available&#xD;
+-&gt; done: BookingSteps.GivenApiAvailable() (0,6s)&#xD;
+Given a booking exists for "Lesya" "Ukrainka"&#xD;
+-&gt; done: BookingSteps.GivenBookingExists("Lesya", "Ukrainka") (0,2s)&#xD;
+And I am authenticated as "admin" with password "password123"&#xD;
+-&gt; done: BookingSteps.GivenAuthenticated("admin", "password123") (0,2s)&#xD;
+When I update the booking with firstname "Larysa" lastname "Kosach" and totalprice 500&#xD;
+-&gt; done: BookingSteps.WhenUpdate("Larysa", "Kosach", 500) (0,2s)&#xD;
+Then the response status code should be 200&#xD;
+-&gt; done: BookingSteps.ThenStatus(200) (0,0s)&#xD;
+And the returned booking firstname should be "Larysa"&#xD;
+-&gt; done: BookingSteps.ThenFirst("Larysa") (0,0s)&#xD;
+And the returned booking lastname should be "Kosach"&#xD;
+-&gt; done: BookingSteps.ThenLast("Kosach") (0,0s)&#xD;
+And the returned booking totalprice should be 500&#xD;
+-&gt; done: BookingSteps.ThenPrice(500) (0,0s)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="291b8f89-c69e-44cb-9d88-e59664e8de0b" testId="3941e0ec-ed2e-c8be-f045-01c9439f033d" testName="CreateANewBooking(&quot;Olena&quot;,&quot;Shevchuk&quot;,&quot;999&quot;,&quot;false&quot;,&quot;2027-01-10&quot;,&quot;2027-01-15&quot;,&quot;Parking&quot;,null)" computerName="DESKTOP-78HE6JN" duration="00:00:00.6542160" startTime="2026-12-14T18:31:33.0220899+02:00" endTime="2026-12-14T18:31:33.6763048+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="291b8f89-c69e-44cb-9d88-e59664e8de0b">
+      <Output>
+        <StdOut>Given the Restful Booker API is available&#xD;
+-&gt; done: BookingSteps.GivenApiAvailable() (0,4s)&#xD;
+When I create a booking with the following data&#xD;
+  --- table step argument ---&#xD;
+  | firstname | lastname | totalprice | depositpaid | checkin    | checkout   | additionalneeds |&#xD;
+  | Olena     | Shevchuk | 999        | false       | 2027-01-10 | 2027-01-15 | Parking         |&#xD;
+-&gt; done: BookingSteps.WhenCreateBooking(&lt;table&gt;) (0,2s)&#xD;
+Then the response status code should be 200&#xD;
+-&gt; done: BookingSteps.ThenStatus(200) (0,0s)&#xD;
+And the response should contain a booking id&#xD;
+-&gt; done: BookingSteps.ThenHasId() (0,0s)&#xD;
+And the created booking should match the sent data&#xD;
+-&gt; done: BookingSteps.ThenMatches() (0,0s)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="cf84fbda-94fb-492f-8b9d-7d0ca3a135aa" testId="15cc606d-0351-68d5-2383-24ac360f9196" testName="CreateAuthTokenWithValidCredentials" computerName="DESKTOP-78HE6JN" duration="00:00:00.6759600" startTime="2026-12-14T18:31:33.6764334+02:00" endTime="2026-12-14T18:31:34.3523900+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cf84fbda-94fb-492f-8b9d-7d0ca3a135aa">
+      <Output>
+        <StdOut>Given the Restful Booker API is available&#xD;
+-&gt; done: BookingSteps.GivenApiAvailable() (0,5s)&#xD;
+When I request a token with username "admin" and password "password123"&#xD;
+-&gt; done: BookingSteps.WhenRequestToken("admin", "password123") (0,2s)&#xD;
+Then the response status code should be 200&#xD;
+-&gt; done: BookingSteps.ThenStatus(200) (0,0s)&#xD;
+And the response should contain a non-empty token&#xD;
+-&gt; done: BookingSteps.ThenToken() (0,0s)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="26354b68-f8fe-485a-ae6c-55e39587bef5" testId="7d5654a8-229c-be24-451a-33417dda96b3" testName="DeleteWithoutTokenIsForbidden" computerName="DESKTOP-78HE6JN" duration="00:00:01.0193340" startTime="2026-12-14T18:31:35.5224790+02:00" endTime="2026-12-14T18:31:36.5418124+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="26354b68-f8fe-485a-ae6c-55e39587bef5">
+      <Output>
+        <StdOut>Given the Restful Booker API is available&#xD;
+-&gt; done: BookingSteps.GivenApiAvailable() (0,6s)&#xD;
+Given a booking exists for "Keep" "Me"&#xD;
+-&gt; done: BookingSteps.GivenBookingExists("Keep", "Me") (0,2s)&#xD;
+When I delete the booking without a token&#xD;
+-&gt; done: BookingSteps.WhenDeleteNoToken() (0,2s)&#xD;
+Then the response status code should be 403&#xD;
+-&gt; done: BookingSteps.ThenStatus(403) (0,0s)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b36dfcb8-969d-4281-8103-29340ba035be" testId="f845999f-3020-123f-9553-8b2d7c449352" testName="FilterPostsByUser" computerName="DESKTOP-78HE6JN" duration="00:00:00.2278810" startTime="2026-12-14T18:31:29.2794001+02:00" endTime="2026-12-14T18:31:29.5072794+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b36dfcb8-969d-4281-8103-29340ba035be">
+      <Output>
+        <StdOut>When I request posts of user 3&#xD;
+-&gt; done: JsonPlaceholderSteps.WhenPostsOfUser(3) (0,2s)&#xD;
+Then the posts response status code should be 200&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)&#xD;
+And every post in the list should belong to user 3&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenAllOfUser(3) (0,0s)</StdOut>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="PatchAPostTitle" storage="c:\users\vlad\appdata\local\claude-data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\lab3\lab3.apitests\bin\debug\net8.0\lab3.apitests.dll" id="81491bef-7bd1-34a2-a927-53f39681016a">
+      <Execution id="359d0699-0754-4857-8dd3-1f1ab5e23657" />
+      <TestMethod codeBase="C:\Users\vlad\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\Lab3\Lab3.ApiTests\bin\Debug\net8.0\Lab3.ApiTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab3.ApiTests.Features.JSONPlaceholderPostsAPIFeature" name="PatchAPostTitle" />
+    </UnitTest>
+    <UnitTest name="DeleteWithoutTokenIsForbidden" storage="c:\users\vlad\appdata\local\claude-data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\lab3\lab3.apitests\bin\debug\net8.0\lab3.apitests.dll" id="7d5654a8-229c-be24-451a-33417dda96b3">
+      <Execution id="26354b68-f8fe-485a-ae6c-55e39587bef5" />
+      <TestMethod codeBase="C:\Users\vlad\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\Lab3\Lab3.ApiTests\bin\Debug\net8.0\Lab3.ApiTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab3.ApiTests.Features.RestfulBookerCRUDFeature" name="DeleteWithoutTokenIsForbidden" />
+    </UnitTest>
+    <UnitTest name="GetAnExistingBookingById" storage="c:\users\vlad\appdata\local\claude-data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\lab3\lab3.apitests\bin\debug\net8.0\lab3.apitests.dll" id="b8601f24-6a83-c4c4-84c2-5659a63b75da">
+      <Execution id="6e8773f6-2c75-48c2-a0ac-4f17cb0133f7" />
+      <TestMethod codeBase="C:\Users\vlad\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\Lab3\Lab3.ApiTests\bin\Debug\net8.0\Lab3.ApiTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab3.ApiTests.Features.RestfulBookerCRUDFeature" name="GetAnExistingBookingById" />
+    </UnitTest>
+    <UnitTest name="GetASinglePostById(&quot;100&quot;,&quot;10&quot;,null)" storage="c:\users\vlad\appdata\local\claude-data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\lab3\lab3.apitests\bin\debug\net8.0\lab3.apitests.dll" id="a5efd808-68a3-89cd-c755-4be16ea4762c">
+      <Execution id="71c63bca-5d0d-4829-962f-8a0e462a0ad2" />
+      <TestMethod codeBase="C:\Users\vlad\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\Lab3\Lab3.ApiTests\bin\Debug\net8.0\Lab3.ApiTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab3.ApiTests.Features.JSONPlaceholderPostsAPIFeature" name="GetASinglePostById(&quot;100&quot;,&quot;10&quot;,null)" />
+    </UnitTest>
+    <UnitTest name="GetASinglePostById(&quot;1&quot;,&quot;1&quot;,null)" storage="c:\users\vlad\appdata\local\claude-data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\lab3\lab3.apitests\bin\debug\net8.0\lab3.apitests.dll" id="08e145b7-f37a-67f0-bf4d-673624ed5e24">
+      <Execution id="ce1ac43e-8368-40ab-a52f-2ee3a0a2a322" />
+      <TestMethod codeBase="C:\Users\vlad\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\Lab3\Lab3.ApiTests\bin\Debug\net8.0\Lab3.ApiTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab3.ApiTests.Features.JSONPlaceholderPostsAPIFeature" name="GetASinglePostById(&quot;1&quot;,&quot;1&quot;,null)" />
+    </UnitTest>
+    <UnitTest name="AuthWithInvalidCredentialsReturnsNoToken" storage="c:\users\vlad\appdata\local\claude-data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\lab3\lab3.apitests\bin\debug\net8.0\lab3.apitests.dll" id="d47f33f6-d07b-2990-3a37-1fc367553278">
+      <Execution id="afb1c545-847c-4486-a31e-8073e6014470" />
+      <TestMethod codeBase="C:\Users\vlad\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\Lab3\Lab3.ApiTests\bin\Debug\net8.0\Lab3.ApiTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab3.ApiTests.Features.RestfulBookerCRUDFeature" name="AuthWithInvalidCredentialsReturnsNoToken" />
+    </UnitTest>
+    <UnitTest name="HealthCheckReturns201" storage="c:\users\vlad\appdata\local\claude-data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\lab3\lab3.apitests\bin\debug\net8.0\lab3.apitests.dll" id="fb4b63f6-fc4d-1910-532b-0248f143733b">
+      <Execution id="e5cc38d9-cae4-43ff-924c-979696994181" />
+      <TestMethod codeBase="C:\Users\vlad\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\Lab3\Lab3.ApiTests\bin\Debug\net8.0\Lab3.ApiTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab3.ApiTests.Features.RestfulBookerCRUDFeature" name="HealthCheckReturns201" />
+    </UnitTest>
+    <UnitTest name="GetAUser" storage="c:\users\vlad\appdata\local\claude-data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\lab3\lab3.apitests\bin\debug\net8.0\lab3.apitests.dll" id="7bca2154-a686-c140-1fe1-75f7d55a30ac">
+      <Execution id="540b491f-dbc5-4a2b-9b12-e6c16cd93821" />
+      <TestMethod codeBase="C:\Users\vlad\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\Lab3\Lab3.ApiTests\bin\Debug\net8.0\Lab3.ApiTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab3.ApiTests.Features.JSONPlaceholderPostsAPIFeature" name="GetAUser" />
+    </UnitTest>
+    <UnitTest name="FilterPostsByUser" storage="c:\users\vlad\appdata\local\claude-data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\lab3\lab3.apitests\bin\debug\net8.0\lab3.apitests.dll" id="f845999f-3020-123f-9553-8b2d7c449352">
+      <Execution id="b36dfcb8-969d-4281-8103-29340ba035be" />
+      <TestMethod codeBase="C:\Users\vlad\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\Lab3\Lab3.ApiTests\bin\Debug\net8.0\Lab3.ApiTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab3.ApiTests.Features.JSONPlaceholderPostsAPIFeature" name="FilterPostsByUser" />
+    </UnitTest>
+    <UnitTest name="UpdateAPostWithPUT" storage="c:\users\vlad\appdata\local\claude-data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\lab3\lab3.apitests\bin\debug\net8.0\lab3.apitests.dll" id="bc0d3897-01dc-b9a0-c18d-12575f559182">
+      <Execution id="bc7ec905-09c0-40bc-b0cd-6110acdf0e81" />
+      <TestMethod codeBase="C:\Users\vlad\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\Lab3\Lab3.ApiTests\bin\Debug\net8.0\Lab3.ApiTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab3.ApiTests.Features.JSONPlaceholderPostsAPIFeature" name="UpdateAPostWithPUT" />
+    </UnitTest>
+    <UnitTest name="GetCommentsOfAPost" storage="c:\users\vlad\appdata\local\claude-data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\lab3\lab3.apitests\bin\debug\net8.0\lab3.apitests.dll" id="88267a78-27d8-1b14-cbeb-813dfd4e3b6e">
+      <Execution id="8db5ffdc-1e3a-4f46-972f-252103f32c73" />
+      <TestMethod codeBase="C:\Users\vlad\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\Lab3\Lab3.ApiTests\bin\Debug\net8.0\Lab3.ApiTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab3.ApiTests.Features.JSONPlaceholderPostsAPIFeature" name="GetCommentsOfAPost" />
+    </UnitTest>
+    <UnitTest name="FilterBookingIdsByName" storage="c:\users\vlad\appdata\local\claude-data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\lab3\lab3.apitests\bin\debug\net8.0\lab3.apitests.dll" id="fb2fdf76-129a-f0cc-d7ad-03c8cabe56e8">
+      <Execution id="8f4eeef5-b29a-4289-93f7-fa4a1cc14026" />
+      <TestMethod codeBase="C:\Users\vlad\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\Lab3\Lab3.ApiTests\bin\Debug\net8.0\Lab3.ApiTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab3.ApiTests.Features.RestfulBookerCRUDFeature" name="FilterBookingIdsByName" />
+    </UnitTest>
+    <UnitTest name="FullyUpdateABookingWithPUT" storage="c:\users\vlad\appdata\local\claude-data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\lab3\lab3.apitests\bin\debug\net8.0\lab3.apitests.dll" id="5b3da376-6531-9230-6200-79e5a4f22fb0">
+      <Execution id="c9a2eaaf-3c03-4a56-a5f9-a0100d84a2e9" />
+      <TestMethod codeBase="C:\Users\vlad\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\Lab3\Lab3.ApiTests\bin\Debug\net8.0\Lab3.ApiTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab3.ApiTests.Features.RestfulBookerCRUDFeature" name="FullyUpdateABookingWithPUT" />
+    </UnitTest>
+    <UnitTest name="PartiallyUpdateABookingWithPATCH" storage="c:\users\vlad\appdata\local\claude-data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\lab3\lab3.apitests\bin\debug\net8.0\lab3.apitests.dll" id="92c610a5-627b-47fb-61a8-cef896e7f047">
+      <Execution id="ef0c8af2-ea88-460c-b75e-9ecf1dfc351e" />
+      <TestMethod codeBase="C:\Users\vlad\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\Lab3\Lab3.ApiTests\bin\Debug\net8.0\Lab3.ApiTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab3.ApiTests.Features.RestfulBookerCRUDFeature" name="PartiallyUpdateABookingWithPATCH" />
+    </UnitTest>
+    <UnitTest name="CreateAPost" storage="c:\users\vlad\appdata\local\claude-data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\lab3\lab3.apitests\bin\debug\net8.0\lab3.apitests.dll" id="1d01a03b-0558-7cf7-be04-ea621a35ccca">
+      <Execution id="68417e88-5154-457e-8738-232ef9ebc54d" />
+      <TestMethod codeBase="C:\Users\vlad\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\Lab3\Lab3.ApiTests\bin\Debug\net8.0\Lab3.ApiTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab3.ApiTests.Features.JSONPlaceholderPostsAPIFeature" name="CreateAPost" />
+    </UnitTest>
+    <UnitTest name="DeleteAPost" storage="c:\users\vlad\appdata\local\claude-data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\lab3\lab3.apitests\bin\debug\net8.0\lab3.apitests.dll" id="fd1c83e3-c99f-cfc9-d778-6a5a8f6ab3ec">
+      <Execution id="4ebcc538-9d42-4068-a5b4-57e7b0c85d0a" />
+      <TestMethod codeBase="C:\Users\vlad\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\Lab3\Lab3.ApiTests\bin\Debug\net8.0\Lab3.ApiTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab3.ApiTests.Features.JSONPlaceholderPostsAPIFeature" name="DeleteAPost" />
+    </UnitTest>
+    <UnitTest name="CreateANewBooking(&quot;Vlad&quot;,&quot;Brunets&quot;,&quot;150&quot;,&quot;true&quot;,&quot;2026-12-20&quot;,&quot;2026-12-25&quot;,&quot;Breakfast&quot;,null)" storage="c:\users\vlad\appdata\local\claude-data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\lab3\lab3.apitests\bin\debug\net8.0\lab3.apitests.dll" id="ebe49757-c93e-f322-e46a-2c6feb4a61b9">
+      <Execution id="413e3681-c596-4957-b498-b0e21d9552e2" />
+      <TestMethod codeBase="C:\Users\vlad\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\Lab3\Lab3.ApiTests\bin\Debug\net8.0\Lab3.ApiTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab3.ApiTests.Features.RestfulBookerCRUDFeature" name="CreateANewBooking(&quot;Vlad&quot;,&quot;Brunets&quot;,&quot;150&quot;,&quot;true&quot;,&quot;2026-12-20&quot;,&quot;2026-12-25&quot;,&quot;Breakfast&quot;,null)" />
+    </UnitTest>
+    <UnitTest name="GetASinglePostById(&quot;15&quot;,&quot;2&quot;,null)" storage="c:\users\vlad\appdata\local\claude-data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\lab3\lab3.apitests\bin\debug\net8.0\lab3.apitests.dll" id="c0bd4db2-c7d2-2e04-8fd3-fa4101f5a06b">
+      <Execution id="549094ab-0c0a-45e3-8a52-b9cc4cd792a0" />
+      <TestMethod codeBase="C:\Users\vlad\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\Lab3\Lab3.ApiTests\bin\Debug\net8.0\Lab3.ApiTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab3.ApiTests.Features.JSONPlaceholderPostsAPIFeature" name="GetASinglePostById(&quot;15&quot;,&quot;2&quot;,null)" />
+    </UnitTest>
+    <UnitTest name="UpdateWithoutTokenIsForbidden" storage="c:\users\vlad\appdata\local\claude-data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\lab3\lab3.apitests\bin\debug\net8.0\lab3.apitests.dll" id="833bd032-ba46-0d8f-d38f-5484d6ef8bda">
+      <Execution id="9d7f8a19-ea33-4bd3-8f85-18e08a3d6d11" />
+      <TestMethod codeBase="C:\Users\vlad\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\Lab3\Lab3.ApiTests\bin\Debug\net8.0\Lab3.ApiTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab3.ApiTests.Features.RestfulBookerCRUDFeature" name="UpdateWithoutTokenIsForbidden" />
+    </UnitTest>
+    <UnitTest name="GetAllPosts" storage="c:\users\vlad\appdata\local\claude-data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\lab3\lab3.apitests\bin\debug\net8.0\lab3.apitests.dll" id="8ce0fa4b-993d-bff1-6522-16469b14ef16">
+      <Execution id="e7b5247b-0e3a-43fe-a163-f6bcbee24f5e" />
+      <TestMethod codeBase="C:\Users\vlad\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\Lab3\Lab3.ApiTests\bin\Debug\net8.0\Lab3.ApiTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab3.ApiTests.Features.JSONPlaceholderPostsAPIFeature" name="GetAllPosts" />
+    </UnitTest>
+    <UnitTest name="CreateANewBooking(&quot;Olena&quot;,&quot;Shevchuk&quot;,&quot;999&quot;,&quot;false&quot;,&quot;2027-01-10&quot;,&quot;2027-01-15&quot;,&quot;Parking&quot;,null)" storage="c:\users\vlad\appdata\local\claude-data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\lab3\lab3.apitests\bin\debug\net8.0\lab3.apitests.dll" id="3941e0ec-ed2e-c8be-f045-01c9439f033d">
+      <Execution id="291b8f89-c69e-44cb-9d88-e59664e8de0b" />
+      <TestMethod codeBase="C:\Users\vlad\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\Lab3\Lab3.ApiTests\bin\Debug\net8.0\Lab3.ApiTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab3.ApiTests.Features.RestfulBookerCRUDFeature" name="CreateANewBooking(&quot;Olena&quot;,&quot;Shevchuk&quot;,&quot;999&quot;,&quot;false&quot;,&quot;2027-01-10&quot;,&quot;2027-01-15&quot;,&quot;Parking&quot;,null)" />
+    </UnitTest>
+    <UnitTest name="DeleteABooking" storage="c:\users\vlad\appdata\local\claude-data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\lab3\lab3.apitests\bin\debug\net8.0\lab3.apitests.dll" id="31306bfd-5213-c8a7-64bd-7bf3cac689ff">
+      <Execution id="acb628ee-6e05-4058-9abf-1e07cce178e1" />
+      <TestMethod codeBase="C:\Users\vlad\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\Lab3\Lab3.ApiTests\bin\Debug\net8.0\Lab3.ApiTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab3.ApiTests.Features.RestfulBookerCRUDFeature" name="DeleteABooking" />
+    </UnitTest>
+    <UnitTest name="Non_ExistingPostReturns404" storage="c:\users\vlad\appdata\local\claude-data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\lab3\lab3.apitests\bin\debug\net8.0\lab3.apitests.dll" id="45999179-e3d3-9519-3fc8-f59af7211303">
+      <Execution id="bb5308a2-c041-4a42-905a-aee400018f8a" />
+      <TestMethod codeBase="C:\Users\vlad\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\Lab3\Lab3.ApiTests\bin\Debug\net8.0\Lab3.ApiTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab3.ApiTests.Features.JSONPlaceholderPostsAPIFeature" name="Non_ExistingPostReturns404" />
+    </UnitTest>
+    <UnitTest name="GetANon_ExistingBookingReturns404" storage="c:\users\vlad\appdata\local\claude-data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\lab3\lab3.apitests\bin\debug\net8.0\lab3.apitests.dll" id="8ad8134c-3802-3d5a-b710-0a948fa206cb">
+      <Execution id="33720d74-1b51-4ca9-9ba3-3ef0c8b162dd" />
+      <TestMethod codeBase="C:\Users\vlad\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\Lab3\Lab3.ApiTests\bin\Debug\net8.0\Lab3.ApiTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab3.ApiTests.Features.RestfulBookerCRUDFeature" name="GetANon_ExistingBookingReturns404" />
+    </UnitTest>
+    <UnitTest name="CreateAuthTokenWithValidCredentials" storage="c:\users\vlad\appdata\local\claude-data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\lab3\lab3.apitests\bin\debug\net8.0\lab3.apitests.dll" id="15cc606d-0351-68d5-2383-24ac360f9196">
+      <Execution id="cf84fbda-94fb-492f-8b9d-7d0ca3a135aa" />
+      <TestMethod codeBase="C:\Users\vlad\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\Lab3\Lab3.ApiTests\bin\Debug\net8.0\Lab3.ApiTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab3.ApiTests.Features.RestfulBookerCRUDFeature" name="CreateAuthTokenWithValidCredentials" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="8ad8134c-3802-3d5a-b710-0a948fa206cb" executionId="33720d74-1b51-4ca9-9ba3-3ef0c8b162dd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ebe49757-c93e-f322-e46a-2c6feb4a61b9" executionId="413e3681-c596-4957-b498-b0e21d9552e2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8ce0fa4b-993d-bff1-6522-16469b14ef16" executionId="e7b5247b-0e3a-43fe-a163-f6bcbee24f5e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b8601f24-6a83-c4c4-84c2-5659a63b75da" executionId="6e8773f6-2c75-48c2-a0ac-4f17cb0133f7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="08e145b7-f37a-67f0-bf4d-673624ed5e24" executionId="ce1ac43e-8368-40ab-a52f-2ee3a0a2a322" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="88267a78-27d8-1b14-cbeb-813dfd4e3b6e" executionId="8db5ffdc-1e3a-4f46-972f-252103f32c73" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fb4b63f6-fc4d-1910-532b-0248f143733b" executionId="e5cc38d9-cae4-43ff-924c-979696994181" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1d01a03b-0558-7cf7-be04-ea621a35ccca" executionId="68417e88-5154-457e-8738-232ef9ebc54d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a5efd808-68a3-89cd-c755-4be16ea4762c" executionId="71c63bca-5d0d-4829-962f-8a0e462a0ad2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="92c610a5-627b-47fb-61a8-cef896e7f047" executionId="ef0c8af2-ea88-460c-b75e-9ecf1dfc351e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7bca2154-a686-c140-1fe1-75f7d55a30ac" executionId="540b491f-dbc5-4a2b-9b12-e6c16cd93821" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="31306bfd-5213-c8a7-64bd-7bf3cac689ff" executionId="acb628ee-6e05-4058-9abf-1e07cce178e1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="45999179-e3d3-9519-3fc8-f59af7211303" executionId="bb5308a2-c041-4a42-905a-aee400018f8a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d47f33f6-d07b-2990-3a37-1fc367553278" executionId="afb1c545-847c-4486-a31e-8073e6014470" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bc0d3897-01dc-b9a0-c18d-12575f559182" executionId="bc7ec905-09c0-40bc-b0cd-6110acdf0e81" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="81491bef-7bd1-34a2-a927-53f39681016a" executionId="359d0699-0754-4857-8dd3-1f1ab5e23657" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fb2fdf76-129a-f0cc-d7ad-03c8cabe56e8" executionId="8f4eeef5-b29a-4289-93f7-fa4a1cc14026" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="833bd032-ba46-0d8f-d38f-5484d6ef8bda" executionId="9d7f8a19-ea33-4bd3-8f85-18e08a3d6d11" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fd1c83e3-c99f-cfc9-d778-6a5a8f6ab3ec" executionId="4ebcc538-9d42-4068-a5b4-57e7b0c85d0a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c0bd4db2-c7d2-2e04-8fd3-fa4101f5a06b" executionId="549094ab-0c0a-45e3-8a52-b9cc4cd792a0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5b3da376-6531-9230-6200-79e5a4f22fb0" executionId="c9a2eaaf-3c03-4a56-a5f9-a0100d84a2e9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3941e0ec-ed2e-c8be-f045-01c9439f033d" executionId="291b8f89-c69e-44cb-9d88-e59664e8de0b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="15cc606d-0351-68d5-2383-24ac360f9196" executionId="cf84fbda-94fb-492f-8b9d-7d0ca3a135aa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7d5654a8-229c-be24-451a-33417dda96b3" executionId="26354b68-f8fe-485a-ae6c-55e39587bef5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f845999f-3020-123f-9553-8b2d7c449352" executionId="b36dfcb8-969d-4281-8103-29340ba035be" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="25" executed="25" passed="25" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>NUnit Adapter 4.6.0.0: Test execution started&#xD;
+Running all tests in C:\Users\vlad\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\51d16535-a600-47ec-bc13-c74eedf9fcf8\92a99192-b78c-415c-a436-bfdc967c1c66\scratch-2026-12-14-b4a9a6\Lab3\Lab3.ApiTests\bin\Debug\net8.0\Lab3.ApiTests.dll&#xD;
+   NUnit3TestExecutor discovered 25 of 25 NUnit test cases using Current Discovery mode, Non-Explicit run&#xD;
+When I create a post with title "BDD lab" body "SpecFlow + RestSharp" for user 1&#xD;
+-&gt; done: JsonPlaceholderSteps.WhenCreate("BDD lab", "SpecFlow + RestSharp", 1) (0,4s)&#xD;
+Then the posts response status code should be 201&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenStatus(201) (0,0s)&#xD;
+And the created post should have id 101 and title "BDD lab"&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenCreated(101, "BDD lab") (0,0s)&#xD;
+&#xD;
+When I delete post 1&#xD;
+-&gt; done: JsonPlaceholderSteps.WhenDelete(1) (0,4s)&#xD;
+Then the posts response status code should be 200&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)&#xD;
+&#xD;
+When I request posts of user 3&#xD;
+-&gt; done: JsonPlaceholderSteps.WhenPostsOfUser(3) (0,2s)&#xD;
+Then the posts response status code should be 200&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)&#xD;
+And every post in the list should belong to user 3&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenAllOfUser(3) (0,0s)&#xD;
+&#xD;
+When I request all posts&#xD;
+-&gt; done: JsonPlaceholderSteps.WhenAllPosts() (0,3s)&#xD;
+Then the posts response status code should be 200&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)&#xD;
+And the post list should contain 100 items&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenCount(100) (0,0s)&#xD;
+&#xD;
+When I request the post with id 1&#xD;
+-&gt; done: JsonPlaceholderSteps.WhenPost(1) (0,1s)&#xD;
+Then the posts response status code should be 200&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)&#xD;
+And the post should have id 1 and user id 1&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenPostIds(1, 1) (0,0s)&#xD;
+&#xD;
+When I request the post with id 15&#xD;
+-&gt; done: JsonPlaceholderSteps.WhenPost(15) (0,3s)&#xD;
+Then the posts response status code should be 200&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)&#xD;
+And the post should have id 15 and user id 2&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenPostIds(15, 2) (0,0s)&#xD;
+&#xD;
+When I request the post with id 100&#xD;
+-&gt; done: JsonPlaceholderSteps.WhenPost(100) (0,2s)&#xD;
+Then the posts response status code should be 200&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)&#xD;
+And the post should have id 100 and user id 10&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenPostIds(100, 10) (0,0s)&#xD;
+&#xD;
+When I request the user with id 1&#xD;
+-&gt; done: JsonPlaceholderSteps.WhenUser(1) (0,2s)&#xD;
+Then the posts response status code should be 200&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)&#xD;
+And the user username should be "Bret"&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenUsername("Bret") (0,0s)&#xD;
+&#xD;
+When I request comments of post 1&#xD;
+-&gt; done: JsonPlaceholderSteps.WhenComments(1) (0,2s)&#xD;
+Then the posts response status code should be 200&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)&#xD;
+And every comment should belong to post 1 and have a valid email&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenComments(1) (0,0s)&#xD;
+&#xD;
+When I request the post with id 9999&#xD;
+-&gt; done: JsonPlaceholderSteps.WhenPost(9999) (0,1s)&#xD;
+Then the posts response status code should be 404&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenStatus(404) (0,0s)&#xD;
+&#xD;
+When I patch post 1 title to "Patched"&#xD;
+-&gt; done: JsonPlaceholderSteps.WhenPatch(1, "Patched") (0,2s)&#xD;
+Then the posts response status code should be 200&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)&#xD;
+And the post title should be "Patched"&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenTitle("Patched") (0,0s)&#xD;
+&#xD;
+When I replace post 1 with title "Updated" body "New body"&#xD;
+-&gt; done: JsonPlaceholderSteps.WhenPut(1, "Updated", "New body") (0,3s)&#xD;
+Then the posts response status code should be 200&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenStatus(200) (0,0s)&#xD;
+And the post title should be "Updated"&#xD;
+-&gt; done: JsonPlaceholderSteps.ThenTitle("Updated") (0,0s)&#xD;
+&#xD;
+Given the Restful Booker API is available&#xD;
+-&gt; done: BookingSteps.GivenApiAvailable() (0,6s)&#xD;
+When I request a token with username "admin" and password "wrong"&#xD;
+-&gt; done: BookingSteps.WhenRequestToken("admin", "wrong") (0,1s)&#xD;
+Then the response status code should be 200&#xD;
+-&gt; done: BookingSteps.ThenStatus(200) (0,0s)&#xD;
+And the auth response reason should be "Bad credentials"&#xD;
+-&gt; done: BookingSteps.ThenReason("Bad credentials") (0,0s)&#xD;
+&#xD;
+Given the Restful Booker API is available&#xD;
+-&gt; done: BookingSteps.GivenApiAvailable() (0,6s)&#xD;
+When I create a booking with the following data&#xD;
+  --- table step argument ---&#xD;
+  | firstname | lastname | totalprice | depositpaid | checkin    | checkout   | additionalneeds |&#xD;
+  | Vlad      | Brunets  | 150        | true        | 2026-12-20 | 2026-12-25 | Breakfast       |&#xD;
+-&gt; done: BookingSteps.WhenCreateBooking(&lt;table&gt;) (0,2s)&#xD;
+Then the response status code should be 200&#xD;
+-&gt; done: BookingSteps.ThenStatus(200) (0,0s)&#xD;
+And the response should contain a booking id&#xD;
+-&gt; done: BookingSteps.ThenHasId() (0,0s)&#xD;
+And the created booking should match the sent data&#xD;
+-&gt; done: BookingSteps.ThenMatches() (0,1s)&#xD;
+&#xD;
+Given the Restful Booker API is available&#xD;
+-&gt; done: BookingSteps.GivenApiAvailable() (0,4s)&#xD;
+When I create a booking with the following data&#xD;
+  --- table step argument ---&#xD;
+  | firstname | lastname | totalprice | depositpaid | checkin    | checkout   | additionalneeds |&#xD;
+  | Olena     | Shevchuk | 999        | false       | 2027-01-10 | 2027-01-15 | Parking         |&#xD;
+-&gt; done: BookingSteps.WhenCreateBooking(&lt;table&gt;) (0,2s)&#xD;
+Then the response status code should be 200&#xD;
+-&gt; done: BookingSteps.ThenStatus(200) (0,0s)&#xD;
+And the response should contain a booking id&#xD;
+-&gt; done: BookingSteps.ThenHasId() (0,0s)&#xD;
+And the created booking should match the sent data&#xD;
+-&gt; done: BookingSteps.ThenMatches() (0,0s)&#xD;
+&#xD;
+Given the Restful Booker API is available&#xD;
+-&gt; done: BookingSteps.GivenApiAvailable() (0,5s)&#xD;
+When I request a token with username "admin" and password "password123"&#xD;
+-&gt; done: BookingSteps.WhenRequestToken("admin", "password123") (0,2s)&#xD;
+Then the response status code should be 200&#xD;
+-&gt; done: BookingSteps.ThenStatus(200) (0,0s)&#xD;
+And the response should contain a non-empty token&#xD;
+-&gt; done: BookingSteps.ThenToken() (0,0s)&#xD;
+&#xD;
+Given the Restful Booker API is available&#xD;
+-&gt; done: BookingSteps.GivenApiAvailable() (0,5s)&#xD;
+Given a booking exists for "To" "Delete"&#xD;
+-&gt; done: BookingSteps.GivenBookingExists("To", "Delete") (0,2s)&#xD;
+And I am authenticated as "admin" with password "password123"&#xD;
+-&gt; done: BookingSteps.GivenAuthenticated("admin", "password123") (0,1s)&#xD;
+When I delete the booking&#xD;
+-&gt; done: BookingSteps.WhenDelete() (0,1s)&#xD;
+Then the response status code should be 201&#xD;
+-&gt; done: BookingSteps.ThenStatus(201) (0,0s)&#xD;
+And getting the booking again should return 404&#xD;
+-&gt; done: BookingSteps.ThenGone() (0,2s)&#xD;
+&#xD;
+Given the Restful Booker API is available&#xD;
+-&gt; done: BookingSteps.GivenApiAvailable() (0,6s)&#xD;
+Given a booking exists for "Keep" "Me"&#xD;
+-&gt; done: BookingSteps.GivenBookingExists("Keep", "Me") (0,2s)&#xD;
+When I delete the booking without a token&#xD;
+-&gt; done: BookingSteps.WhenDeleteNoToken() (0,2s)&#xD;
+Then the response status code should be 403&#xD;
+-&gt; done: BookingSteps.ThenStatus(403) (0,0s)&#xD;
+&#xD;
+Given the Restful Booker API is available&#xD;
+-&gt; done: BookingSteps.GivenApiAvailable() (0,5s)&#xD;
+Given a booking exists for "Taras" "Filterov"&#xD;
+-&gt; done: BookingSteps.GivenBookingExists("Taras", "Filterov") (0,2s)&#xD;
+When I get booking ids filtered by firstname "Taras" and lastname "Filterov"&#xD;
+-&gt; done: BookingSteps.WhenFilterIds("Taras", "Filterov") (0,2s)&#xD;
+Then the response status code should be 200&#xD;
+-&gt; done: BookingSteps.ThenStatus(200) (0,0s)&#xD;
+And the id list should contain the created booking id&#xD;
+-&gt; done: BookingSteps.ThenIdsContain() (0,0s)&#xD;
+&#xD;
+Given the Restful Booker API is available&#xD;
+-&gt; done: BookingSteps.GivenApiAvailable() (0,6s)&#xD;
+Given a booking exists for "Lesya" "Ukrainka"&#xD;
+-&gt; done: BookingSteps.GivenBookingExists("Lesya", "Ukrainka") (0,2s)&#xD;
+And I am authenticated as "admin" with password "password123"&#xD;
+-&gt; done: BookingSteps.GivenAuthenticated("admin", "password123") (0,2s)&#xD;
+When I update the booking with firstname "Larysa" lastname "Kosach" and totalprice 500&#xD;
+-&gt; done: BookingSteps.WhenUpdate("Larysa", "Kosach", 500) (0,2s)&#xD;
+Then the response status code should be 200&#xD;
+-&gt; done: BookingSteps.ThenStatus(200) (0,0s)&#xD;
+And the returned booking firstname should be "Larysa"&#xD;
+-&gt; done: BookingSteps.ThenFirst("Larysa") (0,0s)&#xD;
+And the returned booking lastname should be "Kosach"&#xD;
+-&gt; done: BookingSteps.ThenLast("Kosach") (0,0s)&#xD;
+And the returned booking totalprice should be 500&#xD;
+-&gt; done: BookingSteps.ThenPrice(500) (0,0s)&#xD;
+&#xD;
+Given the Restful Booker API is available&#xD;
+-&gt; done: BookingSteps.GivenApiAvailable() (0,6s)&#xD;
+Given a booking exists for "Ivan" "Franko"&#xD;
+-&gt; done: BookingSteps.GivenBookingExists("Ivan", "Franko") (0,2s)&#xD;
+When I get the booking by its id&#xD;
+-&gt; done: BookingSteps.WhenGetById() (0,2s)&#xD;
+Then the response status code should be 200&#xD;
+-&gt; done: BookingSteps.ThenStatus(200) (0,0s)&#xD;
+And the returned booking firstname should be "Ivan"&#xD;
+-&gt; done: BookingSteps.ThenFirst("Ivan") (0,0s)&#xD;
+And the returned booking lastname should be "Franko"&#xD;
+-&gt; done: BookingSteps.ThenLast("Franko") (0,0s)&#xD;
+&#xD;
+Given the Restful Booker API is available&#xD;
+-&gt; done: BookingSteps.GivenApiAvailable() (0,6s)&#xD;
+When I get the booking with id 999999999&#xD;
+-&gt; done: BookingSteps.WhenGetBookingWithId(999999999) (0,2s)&#xD;
+Then the response status code should be 404&#xD;
+-&gt; done: BookingSteps.ThenStatus(404) (0,0s)&#xD;
+&#xD;
+Given the Restful Booker API is available&#xD;
+-&gt; done: BookingSteps.GivenApiAvailable() (0,5s)&#xD;
+When I send a ping request&#xD;
+-&gt; done: BookingSteps.WhenPing() (0,1s)&#xD;
+Then the response status code should be 201&#xD;
+-&gt; done: BookingSteps.ThenStatus(201) (0,0s)&#xD;
+&#xD;
+Given the Restful Booker API is available&#xD;
+-&gt; done: BookingSteps.GivenApiAvailable() (0,6s)&#xD;
+Given a booking exists for "Mykola" "Lysenko"&#xD;
+-&gt; done: BookingSteps.GivenBookingExists("Mykola", "Lysenko") (0,2s)&#xD;
+And I am authenticated as "admin" with password "password123"&#xD;
+-&gt; done: BookingSteps.GivenAuthenticated("admin", "password123") (0,2s)&#xD;
+When I partially update the booking firstname to "Nick"&#xD;
+-&gt; done: BookingSteps.WhenPatch("Nick") (0,2s)&#xD;
+Then the response status code should be 200&#xD;
+-&gt; done: BookingSteps.ThenStatus(200) (0,0s)&#xD;
+And the returned booking firstname should be "Nick"&#xD;
+-&gt; done: BookingSteps.ThenFirst("Nick") (0,0s)&#xD;
+And the returned booking lastname should be "Lysenko"&#xD;
+-&gt; done: BookingSteps.ThenLast("Lysenko") (0,0s)&#xD;
+&#xD;
+Given the Restful Booker API is available&#xD;
+-&gt; done: BookingSteps.GivenApiAvailable() (0,5s)&#xD;
+Given a booking exists for "No" "Token"&#xD;
+-&gt; done: BookingSteps.GivenBookingExists("No", "Token") (0,2s)&#xD;
+When I update the booking without a token&#xD;
+-&gt; done: BookingSteps.WhenUpdateNoToken() (0,1s)&#xD;
+Then the response status code should be 403&#xD;
+-&gt; done: BookingSteps.ThenStatus(403) (0,0s)&#xD;
+&#xD;
+NUnit Adapter 4.6.0.0: Test execution complete&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

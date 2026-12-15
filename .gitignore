@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+*.user
+tools/apache-jmeter-*/
+tools/jdk-*/
+tools/*.zip
+reports/node_modules/
+Lab4/results/jmeter.log
