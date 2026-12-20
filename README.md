@@ -1,4 +1,22 @@
-# Автоматизовані системи тестування програмного продукту — ЛР 3, ЛР 4
+# Автоматизовані системи тестування програмного продукту — ЛР 1–4
+
+## Лабораторна робота №1 — Модульне тестування в C# (MSTest, data-driven)
+Проєкт: `Lab1/` (.NET Framework 4.7.2, MSTest). Варіант 4: тести методу `AnalaizerClass.Format()` калькулятора.
+Тестові дані — таблиця `FormatTestData` у LocalDB (`AnalizerClassLibrary.Tests/CreateTestDb.sql`, 64 випадки).
+```
+sqlcmd -S "(localdb)\MSSQLLocalDB" -i AnalizerClassLibrary.Tests\CreateTestDb.sql
+MSBuild Calculator_Exam_CommandProject.sln -restore
+vstest.console AnalizerClassLibrary.Tests\bin\Debug\net472\AnalizerClassLibrary.Tests.dll
+```
+Результат: 67/67 тестів пройдено.
+
+## Лабораторна робота №2 — Web тестування з Selenium (Page Object + SpecFlow/BDD)
+Проєкт: `Lab2/` (.NET 8, Selenium 4, SpecFlow 3.9 + NUnit). Варіант 4: BankingProject, Bank Manager Login → Open Account.
+```
+cd Lab2
+dotnet test
+```
+Результат: 4/4 тести пройдено; знімки браузера після кожного кроку — `Lab2/screenshots/browser/`.
 
 ## Лабораторна робота №3 — Тестування Web API (RestSharp + SpecFlow/BDD)
 Проєкт: `Lab3/` (.NET 8, SpecFlow 3.9 + NUnit, RestSharp, FluentAssertions)
@@ -26,4 +44,4 @@ jmeter -n -t espreso_test_plan.jmx -l results/results.jtl -e -o report
 Параметри: `-Jload_users=20 -Jstress_users=50 -Jmax_ms=3000 -Jhost=espreso.tv`
 
 ## Звіти
-`reports/*.docx` — звіти (генеруються скриптами `reports/lab3.js`, `reports/lab4.js`; `npm install && node lab3.js && node lab4.js`).
+`reports/*.docx` — звіти (генеруються скриптами `reports/lab1.js` … `reports/lab4.js`; `npm install && node lab1.js && node lab2.js && node lab3.js && node lab4.js`).

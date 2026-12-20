@@ -122,7 +122,7 @@ function titlePage(labNo, topic) {
     center("з курсу «Автоматизовані системи тестування програмного продукту»", { after: 120 }),
     center(`на тему: «${topic}»`, { bold: true, after: 2600 }),
     right("Виконав(ла):", { bold: true }),
-    right(`студент(ка) групи ________`),
+    right("студент групи ПМ-32"),
     right(STUDENT),
     right("Прийняв(ла):", { bold: true }),
     right("______________________", {}),
