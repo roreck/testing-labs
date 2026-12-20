@@ -7,3 +7,5 @@ tools/jdk-*/
 tools/*.zip
 reports/node_modules/
 Lab4/results/jmeter.log
+runs/
+jmeter.log
