@@ -68,7 +68,8 @@ let figN = 0, tabN = 0;
 function figure(path, widthPx, caption) {
   const buf = fs.readFileSync(path);
   const w = buf.readUInt32BE(16), h = buf.readUInt32BE(20);
-  const height = Math.round((widthPx * h) / w);
+  let height = Math.round((widthPx * h) / w);
+  if (height > 820) { widthPx = Math.round((widthPx * 820) / height); height = 820; }
   figN++;
   return [
     new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 120, after: 60 },

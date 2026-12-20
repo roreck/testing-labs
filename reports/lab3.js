@@ -45,7 +45,8 @@ const children = [
     ["NUnit, NUnit3TestAdapter", "3.14.0 / 4.6.0", "запуск тестів у Test Explorer / dotnet test"],
     ["FluentAssertions", "6.12.1", "читабельні перевірки (Should().Be(...))"],
   ], [3400, 1600, 4300], "Залежності проєкту"),
-  p("Структура проєкту:"),
+  ...figure("../Lab3/screenshots/01_sdk_packages.png", 560, "Версія .NET SDK і підключені NuGet-пакети (dotnet list package)"),
+    p("Структура проєкту:"),
   ...code(`Lab3/
 ├── Lab3.sln
 └── Lab3.ApiTests/
@@ -61,7 +62,9 @@ const children = [
     │   ├── BookerClient.cs            — RestSharp-клієнт Restful Booker
     │   └── JsonPlaceholderClient.cs   — RestSharp-клієнт JSONPlaceholder
     └── Models/                        — DTO: Booking, BookingDates, AuthRequest, Post, Comment, User`, "Лістинг 1. Структура рішення"),
-
+  ...figure("../Lab3/screenshots/02_project_tree.png", 560, "Файли проєкту"),
+  ...figure("../Lab3/screenshots/03_build.png", 560, "Збирання рішення: SpecFlow генерує тести з .feature, 0 помилок"),
+  
   h2("2. Аналіз API Restful Booker"),
   p("Restful Booker — навчальний API для бронювання номерів у готелі. Для тестування CRUD використано такі кінцеві точки:"),
   ...table(["Метод", "Ресурс", "Опис", "Очікувана відповідь"], [
@@ -102,7 +105,20 @@ const children = [
   ...code(rd("Clients/JsonPlaceholderClient.cs").split("\n").slice(4).join("\n"), "Лістинг 6. Clients/JsonPlaceholderClient.cs"),
 
   h2("7. Запуск тестів і результати"),
-  p([r("Тести запускаються з Test Explorer у Visual Studio або командою "), C.mono("dotnet test"), r(". SpecFlow під час збирання згенерував класи BookingCrud.feature.cs та JsonPlaceholder.feature.cs, з яких NUnit виявив 25 тестів (Scenario Outline розгортається в окремий тест на кожен рядок Examples). Результати збережено в TestResults/results.trx.")]),
+  p("Список тестів, які NUnit виявив після генерації SpecFlow:"),
+  ...figure("../Lab3/screenshots/04_list_tests.png", 560, "Перелік 25 згенерованих тестів (dotnet test --list-tests)"),
+  p("Кожну групу сценаріїв Restful Booker запущено окремо за тегами Gherkin (фільтр Category), щоб показати виконання кожного кроку та результат кожної перевірки (кроки Then):"),
+  ...figure("../Lab3/screenshots/05_booker_smoke.png", 560, "Перевірка доступності (/ping) та автентифікації (@smoke, @auth)"),
+  ...figure("../Lab3/screenshots/06_booker_create.png", 560, "Create — створення бронювань (@create), Scenario Outline з двома наборами даних"),
+  ...figure("../Lab3/screenshots/07_booker_read.png", 560, "Read — отримання бронювань (@read)"),
+  ...figure("../Lab3/screenshots/08_booker_update.png", 560, "Update — PUT, PATCH і оновлення без токена (@update)"),
+  ...figure("../Lab3/screenshots/09_booker_delete.png", 560, "Delete — видалення з токеном і без нього (@delete)"),
+  ...figure("../Lab3/screenshots/10_booker_negative.png", 560, "Негативні сценарії (@negative): 403, 404, невірні облікові дані"),
+  p("Тести JSONPlaceholder (друга частина завдання):"),
+  ...figure("../Lab3/screenshots/11_jsonplaceholder.png", 560, "Виконання сценаріїв JSONPlaceholder з усіма кроками і перевірками"),
+  p("Повний прогін усіх тестів зі збереженням результатів у TestResults/results.trx:"),
+  ...figure("../Lab3/screenshots/12_all_tests.png", 560, "Повний прогін: 25 з 25 тестів пройдено"),
+    p([r("Тести запускаються з Test Explorer у Visual Studio або командою "), C.mono("dotnet test"), r(". SpecFlow під час збирання згенерував класи BookingCrud.feature.cs та JsonPlaceholder.feature.cs, з яких NUnit виявив 25 тестів (Scenario Outline розгортається в окремий тест на кожен рядок Examples). Результати збережено в TestResults/results.trx.")]),
   ...figure("../Lab3/screenshots/test_results.png", 560, "Результати виконання тестів (25 з 25 пройдено)"),
   ...table(["Функціональність", "Сценаріїв (тестів)", "Пройдено", "Не пройдено"], [
     ["Restful Booker CRUD", "11 (13)", "13", "0"],

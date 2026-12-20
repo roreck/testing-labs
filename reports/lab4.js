@@ -59,6 +59,7 @@ const children = [
   h2("1. Підготовка середовища та аналіз сайту"),
   p("Завантажено Apache JMeter 5.6.3 і Java 21 (Eclipse Temurin). Перед створенням плану вручну досліджено сайт espreso.tv: головна сторінка (~116 КБ HTML, ~30 КБ у стиснутому вигляді), стрічка новин /news з пагінацією, тематичні розділи (/svit, /ekonomika, /viyna-z-rosiyeyu тощо), сторінки статей з довгими URL-«слагами» та пошук /search?q=…, який повертає JSON. Неіснуюча адреса повертає код 404."),
 
+  ...figure("../Lab4/screenshots/01_versions.png", 600, "Перевірка встановлених Java 21 і JMeter 5.6.3"),
   h2("2. Структура плану тесту"),
   p("План espreso_test_plan.jmx складається з трьох груп потоків, які виконуються послідовно (прапорець «Run Thread Groups consecutively»), і спільного сценарію «читач новин», винесеного в Test Fragment та підключеного до кожної групи через Module Controller. Це дозволяє змінювати сценарій в одному місці."),
   ...code(`Лаб 4 — Продуктивність espreso.tv (варіант 4)          [Test Plan, serialize thread groups]
@@ -84,7 +85,9 @@ const children = [
 │   └── 07 GET неіснуюча сторінка (Response Assertion: 404, «Ignore status»)
 └── Listeners: Summary Report, Aggregate Report, View Results Tree (лише помилки), Graph Results`,
     "Лістинг 1. Дерево плану тесту espreso_test_plan.jmx"),
-  p("Параметри навантаження винесено у властивості JMeter, тож їх можна змінити без редагування плану, наприклад: -Jload_users=30 -Jstress_users=100 -Jmax_ms=2000 -Jhost=espreso.tv."),
+  p("Дерево плану, прочитане безпосередньо з файлу espreso_test_plan.jmx (усі елементи, зокрема кожна перевірка — Response, Size і Duration Assertion):"),
+  ...figure("../Lab4/screenshots/02_test_plan_tree.png", 600, "Дерево елементів плану тесту з файлу .jmx"),
+    p("Параметри навантаження винесено у властивості JMeter, тож їх можна змінити без редагування плану, наприклад: -Jload_users=30 -Jstress_users=100 -Jmax_ms=2000 -Jhost=espreso.tv."),
 
   h2("3. Кореляція та параметризація"),
   p("Щоб віртуальні користувачі читали різні статті, адреса статті не задається жорстко, а вилучається з головної сторінки регулярним виразом (кореляція). Параметр Match No. = 0 означає вибір випадкового збігу; якщо збігів немає, використовується значення за замовчуванням /news."),
@@ -93,7 +96,8 @@ Regular Expression:  href="https://espreso\\.tv(/(?:svit|viyna-z-rosiyeyu|suspil
 Template:  $1$       Match No.:  0 (випадковий)       Default Value:  /news`, "Лістинг 2. Налаштування Regular Expression Extractor"),
   p("Розділи сайту параметризовано через CSV Data Set Config (файл sections.csv, спільний для всіх потоків, з повторним використанням рядків):"),
   ...code(fs.readFileSync("../Lab4/sections.csv", "utf8"), "Лістинг 3. sections.csv"),
-
+  ...figure("../Lab4/screenshots/03_sections_csv.png", 600, "Вміст файлу параметризації sections.csv"),
+  
   h2("4. Запуск тесту"),
   p("Тест запущено в режимі CLI з генерацією HTML-звіту (агрегація графіків — 5 с):"),
   ...code(`java -jar apache-jmeter-5.6.3/bin/ApacheJMeter.jar -n -t espreso_test_plan.jmx ^
@@ -102,6 +106,9 @@ java -jar apache-jmeter-5.6.3/bin/ApacheJMeter.jar ^
      -Jjmeter.reportgenerator.overall_granularity=5000 -g results/results.jtl -o report`, "Лістинг 4. Команди запуску"),
   p(`Тест тривав близько 3,5 хв (14.12.2026, 18:45–18:49), виконано ${tot.sampleCount} HTTP-запитів, пропускна здатність у середньому ${f2(tot.throughput)} запитів/с, отримано ~${f0(tot.receivedKBytesPerSec)} КБ/с.`),
 
+  p("Вивід JMeter у консолі під час прогону (summariser кожні 30 с: кількість запитів, середній/мін./макс. час, помилки, активні потоки):"),
+  ...figure("../Lab4/screenshots/04_cli_run.png", 600, "Виконання тесту в режимі CLI"),
+  ...figure("../Lab4/screenshots/05_report_generation.png", 600, "Генерація HTML-звіту з results.jtl (журнал report-gen.log)"),
   h2("5. Результати"),
   ...figure("../Lab4/screenshots/dashboard.png", 600, "HTML-звіт JMeter: APDEX і частка помилок"),
   ...table(["Запит", "К-сть", "Помилки", "Сер., мс", "Мін.", "Макс.", "Медіана", "90%", "95%", "Запит/с"],
@@ -112,6 +119,13 @@ java -jar apache-jmeter-5.6.3/bin/ApacheJMeter.jar ^
     [2450, 800, 1100, 750, 750, 750, 650, 650, 700, 750], "Показники за етапами навантаження (обчислено з results.jtl)"),
   ...figure("../Lab4/screenshots/response_over_time.png", 600, "Response Times Over Time — час відгуку протягом тесту"),
   ...figure("../Lab4/screenshots/throughput.png", 600, "Hits Per Second — кількість запитів за секунду"),
+  ...figure("../Lab4/screenshots/response_times.png", 600, "Response Time Percentiles — розподіл часу відгуку"),
+  ...figure("../Lab4/screenshots/06_stages.png", 600, "Обчислення показників за етапами навантаження (tools/stages.js)"),
+  h2("Перевірка результатів (assertions)"),
+  p("Кожен запит у плані має перевірки: код відповіді (200, для 07 — 404), вміст і розмір головної сторінки, наявність заголовка статті та Duration Assertion ≤ 3000 мс. Результати перевірок для кожного запиту і кожної групи потоків обчислено з results.jtl:"),
+  ...figure("../Lab4/screenshots/07_assertions_by_request.png", 600, "Результати перевірок за запитами: кількість, успішні, помилки, коди відповідей"),
+  ...figure("../Lab4/screenshots/08_assertions_by_group.png", 600, "Результати перевірок за етапами і причини помилок"),
+  p("На етапах TG1 і TG2 усі перевірки пройдено (0 помилок). Усі 344 помилки припадають на стрес-етап TG3: 335 — відповідь 429 Too Many Requests (не пройшла перевірка коду), 9 — перевищення порогу 3000 мс (Duration Assertion). Запит 07 у всіх випадках без обмеження частоти повернув очікуваний код 404."),
 
   h2("6. Аналіз результатів"),
   bullet([b("Базове навантаження (1 користувач). "), r(`Усі ${st.TG1.n} запитів успішні, медіана — ${st.TG1.med} мс. Максимум ${st.TG1.max} мс припадає на перший запит («холодне» TLS-з'єднання, DNS).`)]),
